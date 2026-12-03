@@ -15,7 +15,7 @@
 # │ Ref : doc/Containers.md | Features 2.3.3, 2.4.5 | OWASP A05, A08
 # └────────────────────────────────────────────────────────────────────────────────────────────────
 
-FROM node:24.22.2-trixie-slim@sha256:0820eaa85e07d0490446dd01d14707e17e6108a36988cf374899cd057eb3812d AS client
+FROM node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4 AS client
 ARG PNPM_VERSION=12.11.2
 
 # ┌─ ARCH ───────────────────────────────────────────────────────────────────────────────────────────
@@ -42,7 +42,7 @@ RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY src/Microservices/Compliance/BFF.Web/client-app/ ./
 RUN pnpm run build
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:fe0fd4e93bd2fbb47c883b7a6369e5c8d3db8bf01cdc5981f6ee35fbdf3ff4fb AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff AS build
 WORKDIR /src
 
 # Restore from the project files alone (layer reused until a project file changes).
@@ -61,7 +61,7 @@ RUN dotnet publish src/Microservices/Compliance/BFF.Web/EnterpriseWebPlatform.Co
         --configuration Release --runtime linux-x64 --self-contained false --no-restore \
         --output /app -p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-noble-chiseled-extra@sha256:cae5b962bfb786606def03d250c6a645cc98839095c89e806e4bd8978a68115b AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-noble-chiseled-extra@sha256:34effe1dcde0312696c4d45bcb8782f8b3f8dbc7b05510e4c80b3d7ba23252b6 AS runtime
 WORKDIR /app
 
 # Owned by root: the "app" user reads and runs the files but cannot change them.
