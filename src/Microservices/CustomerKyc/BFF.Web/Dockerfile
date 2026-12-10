@@ -15,7 +15,7 @@
 # │ Ref : doc/Containers.md | Features 2.1.1, 2.3 | OWASP A05, A06, A08
 # └────────────────────────────────────────────────────────────────────────────────────────────────
 
-FROM node:24.22.2-trixie-slim@sha256:0820eaa85e07d0490446dd01d14707e17e6108a36988cf374899cd057eb3812d AS client
+FROM node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS client
 ARG PNPM_VERSION=12.11.2
 # ┌─ ARCH ───────────────────────────────────────────────────────────────────────────────────────────
 # │ No environment's settings in the export: the MFE reads the Shell origin at run time from
@@ -42,7 +42,7 @@ RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY src/Microservices/CustomerKyc/BFF.Web/client-app/ ./
 RUN pnpm run build
 
-FROM node:24.22.2-trixie-slim@sha256:0820eaa85e07d0490446dd01d14707e17e6108a36988cf374899cd057eb3812d AS build
+FROM node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS build
 ARG PNPM_VERSION=12.11.2
 RUN npm install --global --ignore-scripts "pnpm@${PNPM_VERSION}"
 WORKDIR /app/src/Microservices/CustomerKyc/BFF.Web
@@ -55,7 +55,7 @@ COPY src/Microservices/CustomerKyc/BFF.Web/nest-cli.json src/Microservices/Custo
 COPY src/Microservices/CustomerKyc/BFF.Web/src/ ./src/
 RUN pnpm run build
 
-FROM node:24.22.2-trixie-slim@sha256:0820eaa85e07d0490446dd01d14707e17e6108a36988cf374899cd057eb3812d AS deps
+FROM node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS deps
 ARG PNPM_VERSION=12.11.2
 RUN npm install --global --ignore-scripts "pnpm@${PNPM_VERSION}"
 WORKDIR /app/src/Microservices/CustomerKyc/BFF.Web
@@ -65,7 +65,7 @@ COPY src/Microservices/CustomerKyc/BFF.Web/package.json \
 # Production dependencies only: no compiler or type definitions in the running image.
 RUN pnpm install --frozen-lockfile --prod --ignore-scripts
 
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:9fc11f6ee65993285c0fe3c4c9bbc4fd275fd4470572f58834ce490df91056e3 AS runtime
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe AS runtime
 # ┌─ SEC ────────────────────────────────────────────────────────────────────────────────────────────
 # │ Distroless Node: the Node runtime and the few Debian libraries it needs - no shell, no package
 # │ manager (no apt, npm, npx, corepack or yarn), like the chiseled .NET images. Nothing can be
